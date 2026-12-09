@@ -1,0 +1,56 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ../backend/.env
+    environment:
+      SSG_DATABASE_URL: sqlite:////data/guardian.db
+      SSG_EVIDENCE_DIR: /data/private-evidence
+      SSG_MQTT_HOST: broker
+      SSG_MQTT_CA_FILE: /run/secrets/mqtt_ca
+    volumes:
+      - guardian-data:/data
+      - ./mosquitto/certs/ca.crt:/run/secrets/mqtt_ca:ro
+    depends_on:
+      broker:
+        condition: service_started
+    expose:
+      - "8000"
+
+  broker:
+    image: eclipse-mosquitto:2.0.20
+    restart: unless-stopped
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/acl.example:/mosquitto/config/acl:ro
+      - ./mosquitto/passwordfile:/mosquitto/config/passwordfile:ro
+      - ./mosquitto/certs:/mosquitto/certs:ro
+      - mqtt-data:/mosquitto/data
+      - mqtt-log:/mosquitto/log
+    expose:
+      - "8883"
+
+  edge:
+    image: caddy:2.8.4
+    restart: unless-stopped
+    environment:
+      SSG_DOMAIN: ${SSG_DOMAIN:?set SSG_DOMAIN in deploy/.env}
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - api
+
+volumes:
+  guardian-data:
+  mqtt-data:
+  mqtt-log:
+  caddy-data:
+  caddy-config:

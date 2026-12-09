@@ -1,0 +1,56 @@
+name: Firmware and protocol checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.13.5
+      - name: Check generated protocol files
+        run: python protocol/tools/generate_wire_contract.py --check
+      - name: Run Python protocol tests
+        run: python -m unittest discover -s tests/protocol -p 'test_*.py' -v
+      - name: Run C protocol codec tests
+        run: |
+          gcc -std=c11 -Wall -Wextra -Werror \
+            -Ifirmware/common/protocol/include -Iprotocol/generated \
+            tests/protocol/test_sg_wire.c firmware/common/protocol/src/sg_wire.c \
+            -o /tmp/test_sg_wire
+          /tmp/test_sg_wire
+      - name: Run C control state-machine tests
+        run: |
+          gcc -std=c11 -Wall -Wextra -Werror \
+            -Ifirmware/common/protocol/include -Ifirmware/common/control/include \
+            tests/protocol/test_sg_control.c firmware/common/control/src/sg_control.c \
+            -o /tmp/test_sg_control
+          /tmp/test_sg_control
+
+  firmware-builds:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - firmware/guardian_hub
+          - firmware/bridge_s3
+          - firmware/entrance_cam
+          - firmware/guardian_console
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.13.5
+      - name: Install locked PlatformIO Core
+        run: python -m pip install platformio==6.1.19
+      - name: Build firmware
+        run: pio run -d ${{ matrix.project }}

@@ -1,0 +1,9 @@
+{
+  "name": "sg-wire",
+  "version": "1.0.0",
+  "description": "Smart Studio Guardian wire-contract codec",
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

@@ -1,0 +1,31 @@
+﻿id,req,scenario,criterion_or_target,status,actual,evidence
+T01,R01,SHT31/DS18B20 reference and CRC error,valid value or quality error; no fake zero,PARTIAL,"Host CRC/range vectors pass; sensor bus and reference checks NOT_RUN",tests/evidence/2026-12-09_sensor_driver_host_tests.md
+T02,R01,MQ2 warmup and relative baseline,warmup flagged; no ppm claim,PARTIAL,"ADC scaling host-tested; warm-up unconfigured and ppm not produced",tests/evidence/2026-12-09_sensor_driver_host_tests.md
+T03,R02,INA reference current 0/50/100/200mA,candidate error <=5mA+5%,PARTIAL,"Host math/status vectors pass; reference meter calibration NOT_RUN",tests/evidence/2026-12-09_sensor_driver_host_tests.md
+T04,R05,"CH1/CH2 individual+both, remote and Console",matching final result and observed current,NOT_RUN,,
+T05,R05,100 resets/power cycles,no unintended relay energize,NOT_RUN,,
+T06,R06,overcurrent/overtemp injection and unlock,"lock, off, ACK not unlock",NOT_RUN,,
+T07,R06,load unplug / OFF current injection,"fault and reason, no false success",NOT_RUN,,
+T08,R03,door truth table + debounce + wire disconnect,correct state; fault after stable window,NOT_RUN,,
+T09,R03,PIR warmup and held output,invalid during warmup; no person count,NOT_RUN,,
+T10,R04,armed door/PIR within/outside window,correct warning/alarm/event capture request,NOT_RUN,,
+T11,R04,JPEG upload duplicate and out-of-order,event association or visible failure,NOT_RUN,,
+T12,R06,"cloud disconnect, local control/protection",local remains functional with wireless available,NOT_RUN,,
+T13,R06,AP disconnect and recovery,channel recovery and offline status observed,NOT_RUN,,
+T14,R06,Bridge/Entrance power loss,"local protection, stale/unknown",NOT_RUN,,
+T15,R05,"duplicate, expired, invalid and stale commands",no repeated or stale ON,NOT_RUN,,
+T16,R08,register mock node and reject unauthorized,authorized capabilities only,NOT_RUN,,
+T17,R08,range/obstruction 100 messages each,record RTT/PDR/retry,NOT_RUN,,
+T18,R07,"TFT pattern, rotation, partial refresh",no clipping/incorrect color,NOT_RUN,,
+T19,R07,"EC11 and key press, 4 zones and fault priority","no double commands, correct status",NOT_RUN,,
+T20,R09,TLS/ACL/cross-site auth and image access,unauthorized denied,NOT_RUN,,
+T21,R09,cloud backup restore and reconnect,persistent records; no command replay,NOT_RUN,,
+T22,R10,AI factual/evidence cases and draft,no direct execution; evidence valid,NOT_RUN,,
+T23,R11,"3 PCB ERC/DRC, print fit and power",review reports and physical checks,NOT_RUN,,
+T24,R11,"8h operation, WiFi peak, RGB white","rails within spec, thermal logs",NOT_RUN,,
+T25,R12,FreeRTOS stress and task stack,"p95/max latency, no missed critical deadline",NOT_RUN,,
+T26,R03,fusion A/B/C labeled replay,confusion matrices and latency,NOT_RUN,,
+T27,R05,CRC/COBS golden vectors and corrupt frames,"cross-language match, invalid rejected",PARTIAL,"C and Python pass; TypeScript NOT_RUN",tests/evidence/2026-12-09_host_tests.md
+T28,R09,web mobile/WS reconnection/pending,"actual states, no fake success",NOT_RUN,,
+T29,R06,rule hysteresis and manual priority,"no chatter, protection always wins",NOT_RUN,,
+T30,R12,four firmware builds and dependency lock,actual build logs,PASS,"four PlatformIO builds passed; locked toolchains",tests/evidence/2026-12-09_firmware_builds.md

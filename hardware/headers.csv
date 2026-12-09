@@ -1,0 +1,85 @@
+﻿board,header,physical_top_index,net,source
+S3_COREBOARD,J1,1,3V3,SCH V1.4 / Metric
+S3_COREBOARD,J1,2,3V3,SCH V1.4 / Metric
+S3_COREBOARD,J1,3,EN,SCH V1.4 / Metric
+S3_COREBOARD,J1,4,GPIO4,SCH V1.4 / Metric
+S3_COREBOARD,J1,5,GPIO5,SCH V1.4 / Metric
+S3_COREBOARD,J1,6,GPIO6,SCH V1.4 / Metric
+S3_COREBOARD,J1,7,GPIO7,SCH V1.4 / Metric
+S3_COREBOARD,J1,8,GPIO15,SCH V1.4 / Metric
+S3_COREBOARD,J1,9,GPIO16,SCH V1.4 / Metric
+S3_COREBOARD,J1,10,GPIO17,SCH V1.4 / Metric
+S3_COREBOARD,J1,11,GPIO18,SCH V1.4 / Metric
+S3_COREBOARD,J1,12,GPIO8,SCH V1.4 / Metric
+S3_COREBOARD,J1,13,GPIO3,SCH V1.4 / Metric
+S3_COREBOARD,J1,14,GPIO46,SCH V1.4 / Metric
+S3_COREBOARD,J1,15,GPIO9,SCH V1.4 / Metric
+S3_COREBOARD,J1,16,GPIO10,SCH V1.4 / Metric
+S3_COREBOARD,J1,17,GPIO11,SCH V1.4 / Metric
+S3_COREBOARD,J1,18,GPIO12,SCH V1.4 / Metric
+S3_COREBOARD,J1,19,GPIO13,SCH V1.4 / Metric
+S3_COREBOARD,J1,20,GPIO14,SCH V1.4 / Metric
+S3_COREBOARD,J1,21,5Vin,SCH V1.4 / Metric
+S3_COREBOARD,J1,22,GND,SCH V1.4 / Metric
+S3_COREBOARD,J2,1,GND,SCH V1.4 / Metric
+S3_COREBOARD,J2,2,GPIO43/TX0,SCH V1.4 / Metric
+S3_COREBOARD,J2,3,GPIO44/RX0,SCH V1.4 / Metric
+S3_COREBOARD,J2,4,GPIO1,SCH V1.4 / Metric
+S3_COREBOARD,J2,5,GPIO2,SCH V1.4 / Metric
+S3_COREBOARD,J2,6,GPIO42,SCH V1.4 / Metric
+S3_COREBOARD,J2,7,GPIO41,SCH V1.4 / Metric
+S3_COREBOARD,J2,8,GPIO40,SCH V1.4 / Metric
+S3_COREBOARD,J2,9,GPIO39,SCH V1.4 / Metric
+S3_COREBOARD,J2,10,GPIO38,SCH V1.4 / Metric
+S3_COREBOARD,J2,11,GPIO37,SCH V1.4 / Metric
+S3_COREBOARD,J2,12,GPIO36,SCH V1.4 / Metric
+S3_COREBOARD,J2,13,GPIO35,SCH V1.4 / Metric
+S3_COREBOARD,J2,14,GPIO0,SCH V1.4 / Metric
+S3_COREBOARD,J2,15,GPIO45,SCH V1.4 / Metric
+S3_COREBOARD,J2,16,GPIO48,SCH V1.4 / Metric
+S3_COREBOARD,J2,17,GPIO47,SCH V1.4 / Metric
+S3_COREBOARD,J2,18,GPIO21,SCH V1.4 / Metric
+S3_COREBOARD,J2,19,GPIO20,SCH V1.4 / Metric
+S3_COREBOARD,J2,20,GPIO19,SCH V1.4 / Metric
+S3_COREBOARD,J2,21,GND,SCH V1.4 / Metric
+S3_COREBOARD,J2,22,GND,SCH V1.4 / Metric
+S3_CAM,LEFT,1,3V3,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,2,EN,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,3,GPIO4,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,4,GPIO5,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,5,GPIO6,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,6,GPIO7,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,7,GPIO15,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,8,GPIO16,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,9,GPIO17,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,10,GPIO18,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,11,GPIO8,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,12,GPIO3,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,13,GPIO46,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,14,GPIO9,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,15,GPIO10,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,16,GPIO11,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,17,GPIO12,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,18,GPIO13,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,19,GPIO14,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,LEFT,20,5V,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,1,GPIO43/TX0,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,2,GPIO44/RX0,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,3,GPIO1,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,4,GPIO2,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,5,GPIO42,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,6,GPIO41,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,7,GPIO40,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,8,GPIO39,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,9,GPIO38,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,10,GPIO37,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,11,GPIO36,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,12,GPIO35,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,13,GPIO0,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,14,GPIO45,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,15,GPIO48,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,16,GPIO47,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,17,GPIO21,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,18,GPIO20,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,19,GPIO19,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"
+S3_CAM,RIGHT,20,GND,"user pinout physical top-to-bottom; verify silk, do not infer P1 numbers"

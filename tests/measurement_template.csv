@@ -1,0 +1,17 @@
+﻿id,component,parameter,nominal,measured,unit,instrument,date,evidence,status
+M01,S3 x2,flash/psram,16/8,,MB,,,,NOT_RUN
+M02,S3,5Vin path,D3/IN-OUT,,,,,,NOT_RUN
+M03,CAM,flash/psram,unknown,,MB,,,,NOT_RUN
+M04,CAM,hole centers/lens/height,unknown,,mm,,,,NOT_RUN
+M05,TFT,mount holes/height,37.72x65.30,,mm,,,,NOT_RUN
+M06,TFT,internal rail with 5V input,3.3,,V,,,,NOT_RUN
+M07,Relay,IN current and module height,unknown,,mA/mm,,,,NOT_RUN
+M08,INA219,address/board dimensions,0x40/0x41,,,,,,NOT_RUN
+M09,Fan,startup/steady current,210 steady,,mA,,,,NOT_RUN
+M10,Lamp,steady current,100,,mA,,,,NOT_RUN
+M11,PIR,output high,unknown,,V,,,,NOT_RUN
+M12,MQ2,AO max and warmup,unknown,,V/s,,,,NOT_RUN
+M13,EC11,shaft and output high,3.3,,mm/V,,,,NOT_RUN
+M14,Door,magnet dimensions and gap,unknown,,mm,,,,NOT_RUN
+M15,Supply,rail min/peak current,5,,V/A,,,,NOT_RUN
+M16,Printer,build volume/material,unknown,,mm,,,,NOT_RUN

@@ -1,0 +1,26 @@
+﻿board,net_or_function,connection,review
+HUB,5V_IN,adapter → reverse protection → main protection → 5V_BUS,input 3A rated; selected after inrush tests
+HUB,E5V,5V_BUS → branch → NUCLEO CN7-6,JP5 2-3; JP1 open; <=500mA
+HUB,RADIO_5V,5V_BUS → branch → S3 J1-21 or USB,select one verified path
+HUB,SENSOR_5V,"5V_BUS → MQ2 VCC, relay DC+, buzzer VCC",separate return paths
+HUB,3V3_SENSOR,"NUCLEO 3V3 → SHT31, INA219×2, DS18B20, I2C/DQ pullups",verify total current; no parallel LDO
+HUB,CH1_LOAD,5V_BUS → F1 → K1 COM/NO → INA1 VIN+/VIN- → fan+,fan- to load return
+HUB,CH2_LOAD,5V_BUS → F2 → K2 COM/NO → INA2 VIN+/VIN- → lamp+,lamp- to load return
+HUB,RELAY1_IN,PC7 → 4.7k → NPN base; collector → K1 IN,100k base pulldown; LOW trigger
+HUB,RELAY2_IN,PB6 → 4.7k → NPN base; collector → K2 IN,100k base pulldown; LOW trigger
+HUB,MQ2_ADC,MQ2 AO → 10k → PA0; PA0 → 15k || 100nF → GND,5.25V→3.15V; validate input
+HUB,DQ,PB5 ↔ DS18B20 DQ; 4.7k→3V3,external powered
+HUB,UART_TX,PA9 → 100Ω → Bridge GPIO4,3.3V
+HUB,UART_RX,Bridge GPIO5 → 100Ω → PA10,3.3V
+HUB,RESET_BRIDGE,PB10 → NPN base driver → EN,default released
+HUB,I2C,PB8 SCL / PB9 SDA → 3 modules,effective 2.2–4.7k pullups to 3V3
+HUB,BUZZER,PA8 → 5V AHCT buffer → IO,verify actual module
+ENT,5V_IN,"5V adapter → protected 5V → CAM TTL USB-C, PIR VCC",CAM header 5V not assumed input
+ENT,DOOR_CLOSED,yellow → 1k → GPIO14; 10k to 3V3; 100nF GND,black COM to GND
+ENT,DOOR_OPEN,red → 1k → GPIO21; 10k to 3V3; 100nF GND,black COM to GND
+ENT,PIR_OUT,PIR OUT → conditioning → GPIO1,verify output voltage
+CON,5V_IN,"5V adapter → protected branch → S3, TFT, RGB, AHCT",separate RGB current path
+CON,TFT,"GND,5V,SCK12,MOSI11,RST8,DC9,CS10,BL7",pin1–8; module input validate
+CON,EC11,3V3 to labeled 5V; S1→GPIO4; S2→GPIO5; GND,KEY GPIO6 DNP
+CON,KEYS,GPIO15/16/17 → keys → GND,10k pullups 3V3
+CON,RGB,GPIO18 → AHCT125 → 330Ω → DIN; DO→next DIN,"4 segments, parallel power,1000uF near load"

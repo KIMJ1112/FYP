@@ -1,0 +1,15 @@
+dependencies:
+  espressif/esp32-camera:
+    component_hash: 4aadd189e9ca97298f1d69920f2d8c6b07cb3cbca014584b60e96de8a3cbb249
+    source:
+      service_url: https://api.components.espressif.com/
+      type: service
+    version: 2.0.10
+  idf:
+    component_hash: null
+    source:
+      type: idf
+    version: 5.2.1
+manifest_hash: d081e1bc16820acb986d2ad178556a064ac87d540dcef9c61eac7678412d2458
+target: esp32s3
+version: 1.0.0

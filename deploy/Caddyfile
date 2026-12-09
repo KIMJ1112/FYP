@@ -1,0 +1,6 @@
+{$SSG_DOMAIN} {
+    encode zstd gzip
+    reverse_proxy /api/* api:8000
+    reverse_proxy /healthz api:8000
+    respond "Web client is not built yet" 503
+}

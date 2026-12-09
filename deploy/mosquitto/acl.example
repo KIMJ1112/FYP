@@ -1,0 +1,14 @@
+# Replace these example users/topics with per-device and per-hub ACL entries.
+user ssg-backend
+topic readwrite ssg/v1/+/+/commands/#
+topic readwrite ssg/v1/+/+/state
+topic readwrite ssg/v1/+/+/events
+topic readwrite ssg/v1/+/+/telemetry
+
+# Device accounts should be scoped to one site and hub. Example patterns must
+# be verified with the deployed Mosquitto version before production use.
+pattern write ssg/v1/sites/%u/hubs/%c/telemetry
+pattern write ssg/v1/sites/%u/hubs/%c/state
+pattern write ssg/v1/sites/%u/hubs/%c/events
+pattern read ssg/v1/sites/%u/hubs/%c/commands/request
+pattern write ssg/v1/sites/%u/hubs/%c/commands/result

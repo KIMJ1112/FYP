@@ -1,0 +1,17 @@
+| Month | Key Tasks |
+|---|---|
+| **September 2026** | Conduct preliminary research on embedded security monitoring systems, IoT technologies, and related applications. Identify project objectives, requirements, and technical challenges. |
+
+| **October 2026** | Complete the literature review, project specification, preliminary report, and risk assessment. Develop the initial system architecture and establish the project development plan. |
+
+| **November 2026** | Finalise hardware component selection and interface design. Develop circuit schematics and establish the STM32 development environment. Begin hardware prototyping and component testing. |
+
+| **December 2026** | Implement sensor drivers and data acquisition modules. Develop preliminary safety monitoring and dual-channel device control functions. Conduct initial hardware and firmware testing. |
+
+| **January 2027** | Develop the FreeRTOS-based multitasking firmware, including sensor acquisition, safety management, device control, and inter-task communication. Implement the basic Guardian Console interface. |
+
+| **February 2027** | Implement Wi-Fi/MQTT communication, backend data storage, and the web monitoring dashboard. Integrate remote device control, historical data visualisation, and physical console interactions. |
+
+| **March 2027** | Develop multi-sensor anomaly detection, AI-assisted event reporting, and event-triggered image capture. Complete subsystem integration and conduct functional and reliability testing. |
+
+| **April 2027** | Perform comprehensive system testing, performance evaluation, and final optimisation. Analyse experimental results, complete the final dissertation, and prepare for the project demonstration and assessment. |

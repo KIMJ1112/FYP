@@ -1,0 +1,63 @@
+﻿node,signal,gpio,connector,mode,logic,notes
+Hub_STM32,UART1_TX,PA9,CN5-1/D8,AF7,3.3V,Bridge RX GPIO4
+Hub_STM32,UART1_RX,PA10,CN9-3/D2,AF7,3.3V,Bridge TX GPIO5
+Hub_STM32,LOG_TX,PA2,D1/VCP,AF7,3.3V,ST-LINK USART2
+Hub_STM32,LOG_RX,PA3,D0/VCP,AF7,3.3V,ST-LINK USART2
+Hub_STM32,I2C_SCL,PB8,CN5-10/D15,AF4 OD,3.3V,SHT31 + INA219x2
+Hub_STM32,I2C_SDA,PB9,CN5-9/D14,AF4 OD,3.3V,3.3V pullups
+Hub_STM32,MQ2_AO,PA0,CN8-1/A0,ADC1_IN0,0..3.3V,10k/15k divider + RC
+Hub_STM32,ONEWIRE,PB5,CN9-5/D4,GPIO OD,3.3V,4.7k pullup
+Hub_STM32,RELAY1,PC7,CN5-2/D9,GPIO OUT,3.3V,NPN stage; HIGH energizes
+Hub_STM32,RELAY2,PB6,CN5-3/D10,GPIO OUT,3.3V,NPN stage; HIGH energizes
+Hub_STM32,BUZZER,PA8,CN9-8/D7,GPIO OUT,3.3V,buffer to 5V active HIGH
+Hub_STM32,LOCAL_KEY,PB4,CN9-6/D5,GPIO IN,3.3V,external pullup; SWD only
+Hub_STM32,BRIDGE_RESET,PB10,CN9-7/D6,GPIO OUT,3.3V,NPN pulls EN low; optional
+Hub_STM32,STATUS_LED,PA5,D13,GPIO OUT,3.3V,board LED
+Hub_STM32,USER_KEY,PC13,B1,GPIO IN,3.3V,board user button
+Hub_STM32,SWDIO,PA13,ST-LINK,SWD,3.3V,reserved
+Hub_STM32,SWCLK,PA14,ST-LINK,SWD,3.3V,reserved
+Hub_STM32,EXP_ADC,PA1,A1,ADC candidate,3.3V,unpopulated
+Hub_STM32,EXP_GPIO1,PA4,A2,GPIO,3.3V,unpopulated
+Hub_STM32,EXP_GPIO2,PB0,A3,GPIO,3.3V,unpopulated
+Bridge_S3,UART_RX,GPIO4,J1-4,UART1 RX,3.3V,PA9
+Bridge_S3,UART_TX,GPIO5,J1-5,UART1 TX,3.3V,PA10
+Bridge_S3,RESET,EN,J1-3,input,3.3V,NPN open collector; pullup onboard
+Bridge_S3,PAIR_KEY,GPIO6,J1-6,input,3.3V,optional service key
+Bridge_S3,RGB_ONBOARD,GPIO48,J2-16,RMT,3.3V,onboard only
+Entrance_CAM,CAM_SIOD,GPIO4,LEFT_TOP_3,camera,3.3V,fixed onboard
+Entrance_CAM,CAM_SIOC,GPIO5,LEFT_TOP_4,camera,3.3V,fixed onboard
+Entrance_CAM,CAM_VSYNC,GPIO6,LEFT_TOP_5,camera,3.3V,fixed onboard
+Entrance_CAM,CAM_HREF,GPIO7,LEFT_TOP_6,camera,3.3V,fixed onboard
+Entrance_CAM,CAM_XCLK,GPIO15,LEFT_TOP_7,camera,3.3V,fixed onboard
+Entrance_CAM,CAM_D7,GPIO16,LEFT_TOP_8,camera,3.3V,fixed onboard
+Entrance_CAM,CAM_D6,GPIO17,LEFT_TOP_9,camera,3.3V,fixed onboard
+Entrance_CAM,CAM_D5,GPIO18,LEFT_TOP_10,camera,3.3V,fixed onboard
+Entrance_CAM,CAM_D2,GPIO8,LEFT_TOP_11,camera,3.3V,fixed onboard
+Entrance_CAM,CAM_D1,GPIO9,LEFT_TOP_14,camera,3.3V,fixed onboard
+Entrance_CAM,CAM_D3,GPIO10,LEFT_TOP_15,camera,3.3V,fixed onboard
+Entrance_CAM,CAM_D0,GPIO11,LEFT_TOP_16,camera,3.3V,fixed onboard
+Entrance_CAM,CAM_D4,GPIO12,LEFT_TOP_17,camera,3.3V,fixed onboard
+Entrance_CAM,CAM_PCLK,GPIO13,LEFT_TOP_18,camera,3.3V,fixed onboard
+Entrance_CAM,DOOR_CLOSED,GPIO14,LEFT_TOP_19,input,3.3V,yellow 10k pullup
+Entrance_CAM,DOOR_OPEN,GPIO21,RIGHT_TOP_17,input,3.3V,red 10k pullup
+Entrance_CAM,PIR,GPIO1,RIGHT_TOP_3,input,3.3V,verify output; protection
+Entrance_CAM,PAIR_KEY,GPIO47,RIGHT_TOP_16,input,3.3V,optional
+Entrance_CAM,RGB_ONBOARD,GPIO48,RIGHT_TOP_15,RMT,3.3V,onboard only
+Console_S3,TFT_CS,GPIO10,J1-16,SPI2 CS,3.3V,TFT pin7
+Console_S3,TFT_MOSI,GPIO11,J1-17,SPI2 MOSI,3.3V,TFT pin4
+Console_S3,TFT_SCK,GPIO12,J1-18,SPI2 SCK,3.3V,TFT pin3
+Console_S3,TFT_DC,GPIO9,J1-15,output,3.3V,TFT pin6
+Console_S3,TFT_RST,GPIO8,J1-12,output,3.3V,TFT pin5
+Console_S3,TFT_BL,GPIO7,J1-7,LEDC,3.3V,TFT pin8 high
+Console_S3,ENC_A,GPIO4,J1-4,PCNT/input,3.3V,S1
+Console_S3,ENC_B,GPIO5,J1-5,PCNT/input,3.3V,S2
+Console_S3,ENC_KEY,GPIO6,J1-6,input,3.3V,optional DNP
+Console_S3,KEY_CH1,GPIO15,J1-8,input,3.3V,active low
+Console_S3,KEY_CH2,GPIO16,J1-9,input,3.3V,active low
+Console_S3,KEY_ACK,GPIO17,J1-10,input,3.3V,active low
+Console_S3,LED_DATA,GPIO18,J1-11,RMT,3.3V,AHCT125 -> 330ohm -> DIN
+Console_S3,EXP_I2C_SDA,GPIO41,J2-7,OD,3.3V,no external JTAG
+Console_S3,EXP_I2C_SCL,GPIO42,J2-6,OD,3.3V,no external JTAG
+Console_S3,EXP1,GPIO1,J2-4,GPIO,3.3V,unpopulated
+Console_S3,EXP2,GPIO2,J2-5,GPIO,3.3V,unpopulated
+Console_S3,RGB_ONBOARD,GPIO48,J2-16,RMT,3.3V,onboard only

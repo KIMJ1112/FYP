@@ -1,0 +1,9 @@
+{
+  "name": "sg-control",
+  "version": "1.0.0",
+  "description": "Deterministic load control state machine",
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

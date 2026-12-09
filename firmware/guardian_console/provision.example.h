@@ -1,0 +1,7 @@
+#ifndef SSG_CONSOLE_PROVISION_EXAMPLE_H
+#define SSG_CONSOLE_PROVISION_EXAMPLE_H
+
+#define SSG_PAIRED_BRIDGE_MAC {0, 0, 0, 0, 0, 0}
+#define SSG_ESPNOW_LMK {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+
+#endif

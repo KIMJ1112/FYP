@@ -1,0 +1,216 @@
+{
+  "revision": "1.0",
+  "unit": "mm",
+  "rule": "null means unknown; dimensions are user or vendor nominal, not verified CAD; do not export production STL or PCB before actual checks",
+  "nucleo": {
+    "board_xy": [
+      70,
+      82.5
+    ],
+    "source": "ST UM1724 fig5 MB1136 revC; verify actual revision",
+    "height": null,
+    "mount_holes_xy": null
+  },
+  "s3cam": {
+    "board_xy_max": [
+      62.7,
+      28
+    ],
+    "local_width_at_hole_region": 24,
+    "hole_diameter": 3,
+    "hole_centers_xy": null,
+    "height": null,
+    "lens_center_xy": null,
+    "lens_diameter": null,
+    "source": "user and vendor image; 24×63 is not hole pitch",
+    "header_rows": 2,
+    "pins_per_row": 20,
+    "pitch": 2.54,
+    "row_spacing": 25.4,
+    "first_last_span": 48.26
+  },
+  "relay": {
+    "board_xy": [
+      50,
+      26
+    ],
+    "hole_pitch_xy": [
+      44.5,
+      20.5
+    ],
+    "hole_diameter": 3.1,
+    "hole_centers_xy": null,
+    "height": null
+  },
+  "fan": {
+    "board_xyz": [
+      50,
+      50,
+      10.5
+    ],
+    "hole_pitch_xy": [
+      39.8,
+      null
+    ],
+    "hole_pitch_tolerance": 0.3,
+    "hole_diameter": 3.9,
+    "hole_diameter_tolerance": 0.15,
+    "wire_length": 300,
+    "connector_pitch": 2.54
+  },
+  "led_bulb": {
+    "diameter": 15,
+    "height": null,
+    "mount_geometry": null
+  },
+  "reed": {
+    "sensor_xyz": [
+      23,
+      14,
+      6
+    ],
+    "magnet_xyz": null,
+    "wire_length": null,
+    "gap": null
+  },
+  "pir": {
+    "board_xy": [
+      32,
+      24
+    ],
+    "lens_diameter": 23,
+    "height": null,
+    "mount_holes": null
+  },
+  "sht31": {
+    "board_xy": [
+      12,
+      12
+    ],
+    "height": null
+  },
+  "mq2": {
+    "board_xyz": [
+      32,
+      20,
+      22
+    ]
+  },
+  "ina219": {
+    "board_xy": null,
+    "height": null,
+    "hole_centers_xy": null
+  },
+  "buzzer": {
+    "board_xy": [
+      32,
+      13
+    ],
+    "height": null
+  },
+  "tft": {
+    "model": "GMT024-8P10P-SPI VER1.1",
+    "board_xy": [
+      42.72,
+      70.3
+    ],
+    "active_area": [
+      37.42,
+      49.66
+    ],
+    "hole_centers_xy": null,
+    "height": null,
+    "hole_pitch_xy": [
+      37.72,
+      65.3
+    ],
+    "hole_diameter_nominal": 2.1,
+    "height_max_doc": 12.5,
+    "pcb_thickness": 1.2,
+    "header_pitch": 2.54,
+    "source": "GMT024 module spec p4; verify actual hole centers"
+  },
+  "encoder": {
+    "pcb_diameter": 24,
+    "reported_length": 31,
+    "length_direction": null,
+    "shaft_diameter": null,
+    "shaft_length": null
+  },
+  "keys": {
+    "body_xy": [
+      6,
+      6
+    ],
+    "height": null,
+    "pin_pitch": null
+  },
+  "ws2812b": {
+    "count": 24,
+    "width": 10,
+    "leds_per_meter": 60,
+    "thickness": 1.9,
+    "cut_unit_nominal": 16.3,
+    "segments": 4,
+    "leds_per_segment": 6
+  },
+  "printer": {
+    "model": null,
+    "build_xyz": null,
+    "material": null,
+    "nozzle": null
+  },
+  "deployment": {
+    "hub_envelope": null,
+    "entrance_envelope": null,
+    "console_envelope": null,
+    "door_gap": null,
+    "distance_hub_entrance_m": null,
+    "distance_hub_console_m": null
+  },
+  "s3_coreboard": {
+    "board_width": 27.94,
+    "pcb_length": 57.15,
+    "antenna_envelope_length": 63.39,
+    "header_rows": 2,
+    "pins_per_row": 22,
+    "pitch": 2.54,
+    "row_spacing": 25.4,
+    "first_last_span": 53.34,
+    "height": null,
+    "antenna_keepout": null,
+    "source": "ESP32-S3-Metric.pdf p1"
+  },
+  "design_envelope_candidates": {
+    "hub": [
+      180,
+      120,
+      65
+    ],
+    "entrance": [
+      90,
+      60,
+      45
+    ],
+    "console": [
+      220,
+      120,
+      180
+    ],
+    "door_frame_base": [
+      240,
+      200
+    ],
+    "door_leaf": [
+      180,
+      160
+    ],
+    "light_slot": [
+      104,
+      12,
+      3
+    ],
+    "wall_thickness": 2.5,
+    "clearance": 0.4
+  }
+}

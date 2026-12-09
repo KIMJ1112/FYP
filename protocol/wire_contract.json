@@ -1,0 +1,547 @@
+{
+  "version": 1,
+  "endianness": "little",
+  "max_packet_bytes": 250,
+  "header_bytes": 24,
+  "crc_bytes": 2,
+  "max_payload_bytes": 224,
+  "header": [
+    [
+      "version",
+      "u8"
+    ],
+    [
+      "type",
+      "u8"
+    ],
+    [
+      "flags",
+      "u8"
+    ],
+    [
+      "src",
+      "u8"
+    ],
+    [
+      "dst",
+      "u8"
+    ],
+    [
+      "reserved",
+      "u8"
+    ],
+    [
+      "payload_len",
+      "u16"
+    ],
+    [
+      "boot_id",
+      "u32"
+    ],
+    [
+      "seq",
+      "u32"
+    ],
+    [
+      "ref_boot_id",
+      "u32"
+    ],
+    [
+      "ref_seq",
+      "u32"
+    ]
+  ],
+  "crc": {
+    "algorithm": "CRC-16/CCITT-FALSE",
+    "poly": "0x1021",
+    "init": "0xFFFF",
+    "xorout": "0x0000",
+    "refin": false,
+    "refout": false,
+    "scope": "header+payload",
+    "wire": "u16 little-endian",
+    "check_123456789": "0x29B1"
+  },
+  "uart": {
+    "baud": 115200,
+    "format": "8N1",
+    "framing": "COBS(packet) + 0x00"
+  },
+  "flags": {
+    "ack_requested": 1
+  },
+  "nodes": {
+    "hub": 1,
+    "bridge": 2,
+    "entrance": 3,
+    "console": 4,
+    "cloud": 5,
+    "extensions": "16..31"
+  },
+  "messages": {
+    "HELLO": 1,
+    "HEARTBEAT": 2,
+    "SENSOR": 3,
+    "ENTRANCE_EVENT": 4,
+    "SNAPSHOT": 5,
+    "COMMAND": 6,
+    "COMMAND_RESULT": 7,
+    "ACK": 8,
+    "CAPTURE_REQUEST": 9,
+    "CAPTURE_STATUS": 10,
+    "CONFIG_SET": 11,
+    "CONFIG_RESULT": 12,
+    "SNAPSHOT_REQUEST": 13,
+    "EVENT": 14
+  },
+  "types": {
+    "bool": "u8 0/1",
+    "event_id": "16 bytes UUID raw",
+    "cmd_id": "16 bytes UUID raw",
+    "quality": "u8 enum 0 valid,1 warmup,2 stale,3 error",
+    "unknown_i32": -2147483648
+  },
+  "payloads": {
+    "HELLO": [
+      [
+        "role",
+        "u8"
+      ],
+      [
+        "capabilities",
+        "u32"
+      ],
+      [
+        "fw_major",
+        "u8"
+      ],
+      [
+        "fw_minor",
+        "u8"
+      ],
+      [
+        "fw_patch",
+        "u8"
+      ]
+    ],
+    "HEARTBEAT": [
+      [
+        "uptime_ms",
+        "u32"
+      ],
+      [
+        "health_flags",
+        "u16"
+      ]
+    ],
+    "SENSOR": [
+      [
+        "sensor_id",
+        "u8"
+      ],
+      [
+        "quality",
+        "u8"
+      ],
+      [
+        "value",
+        "i32"
+      ],
+      [
+        "sample_ms",
+        "u32"
+      ]
+    ],
+    "ENTRANCE_EVENT": [
+      [
+        "closed_contact",
+        "u8"
+      ],
+      [
+        "open_contact",
+        "u8"
+      ],
+      [
+        "door_state",
+        "u8"
+      ],
+      [
+        "pir",
+        "u8"
+      ],
+      [
+        "pir_quality",
+        "u8"
+      ],
+      [
+        "sample_ms",
+        "u32"
+      ]
+    ],
+    "SNAPSHOT": [
+      [
+        "state_rev",
+        "u32"
+      ],
+      [
+        "mode",
+        "u8"
+      ],
+      [
+        "severity",
+        "u8"
+      ],
+      [
+        "flags",
+        "u16"
+      ],
+      [
+        "door",
+        "u8"
+      ],
+      [
+        "pir",
+        "u8"
+      ],
+      [
+        "entrance_quality",
+        "u8"
+      ],
+      [
+        "temp_centi_c",
+        "i32"
+      ],
+      [
+        "rh_centi_pct",
+        "i32"
+      ],
+      [
+        "mq2_mv",
+        "i32"
+      ],
+      [
+        "device_temp_centi_c",
+        "i32"
+      ],
+      [
+        "quality_mask",
+        "u16"
+      ],
+      [
+        "ch1",
+        "channel_record"
+      ],
+      [
+        "ch2",
+        "channel_record"
+      ]
+    ],
+    "COMMAND": [
+      [
+        "cmd_id",
+        "bytes16"
+      ],
+      [
+        "op",
+        "u8"
+      ],
+      [
+        "target",
+        "u8"
+      ],
+      [
+        "value",
+        "u8"
+      ],
+      [
+        "expected_state_rev",
+        "u32"
+      ],
+      [
+        "ttl_ms",
+        "u16"
+      ]
+    ],
+    "COMMAND_RESULT": [
+      [
+        "cmd_id",
+        "bytes16"
+      ],
+      [
+        "result",
+        "u8"
+      ],
+      [
+        "reason",
+        "u8"
+      ],
+      [
+        "state_rev",
+        "u32"
+      ],
+      [
+        "target",
+        "u8"
+      ],
+      [
+        "observed",
+        "u8"
+      ]
+    ],
+    "ACK": [],
+    "CAPTURE_REQUEST": [
+      [
+        "event_id",
+        "bytes16"
+      ]
+    ],
+    "CAPTURE_STATUS": [
+      [
+        "event_id",
+        "bytes16"
+      ],
+      [
+        "status",
+        "u8"
+      ]
+    ],
+    "CONFIG_SET": [
+      [
+        "config_rev",
+        "u32"
+      ],
+      [
+        "key",
+        "u8"
+      ],
+      [
+        "value",
+        "i32"
+      ]
+    ],
+    "CONFIG_RESULT": [
+      [
+        "config_rev",
+        "u32"
+      ],
+      [
+        "result",
+        "u8"
+      ],
+      [
+        "reason",
+        "u8"
+      ]
+    ],
+    "SNAPSHOT_REQUEST": [],
+    "EVENT": [
+      [
+        "event_id",
+        "bytes16"
+      ],
+      [
+        "event_code",
+        "u8"
+      ],
+      [
+        "severity",
+        "u8"
+      ],
+      [
+        "state_rev",
+        "u32"
+      ],
+      [
+        "uptime_ms",
+        "u32"
+      ],
+      [
+        "evidence_mask",
+        "u16"
+      ]
+    ]
+  },
+  "channel_record": [
+    [
+      "requested",
+      "u8"
+    ],
+    [
+      "actuated",
+      "u8"
+    ],
+    [
+      "observed",
+      "u8"
+    ],
+    [
+      "phase",
+      "u8"
+    ],
+    [
+      "lock_reason",
+      "u8"
+    ],
+    [
+      "quality",
+      "u8"
+    ],
+    [
+      "bus_mv",
+      "i32"
+    ],
+    [
+      "current_ma",
+      "i32"
+    ],
+    [
+      "power_mw",
+      "i32"
+    ],
+    [
+      "energy_mwh",
+      "u32"
+    ]
+  ],
+  "enums": {
+    "role": {
+      "hub": 1,
+      "bridge": 2,
+      "entrance": 3,
+      "console": 4,
+      "extension": 5
+    },
+    "door": {
+      "unknown": 0,
+      "closed": 1,
+      "open": 2,
+      "fault": 3
+    },
+    "mode": {
+      "working": 0,
+      "away": 1,
+      "night": 2,
+      "exhibition": 3
+    },
+    "severity": {
+      "normal": 0,
+      "warning": 1,
+      "alarm": 2,
+      "fault": 3
+    },
+    "quality": {
+      "valid": 0,
+      "warmup": 1,
+      "stale": 2,
+      "error": 3
+    },
+    "observed": {
+      "off": 0,
+      "on": 1,
+      "unknown": 2
+    },
+    "phase": {
+      "off": 0,
+      "on": 1,
+      "pending": 2,
+      "fault": 3,
+      "locked": 4,
+      "unknown": 5
+    },
+    "op": {
+      "set_channel": 1,
+      "set_mode": 2,
+      "ack_alarm": 3,
+      "request_unlock": 4,
+      "all_off": 5
+    },
+    "result": {
+      "received": 0,
+      "pending": 1,
+      "executed": 2,
+      "rejected": 3,
+      "failed": 4,
+      "expired": 5
+    },
+    "reason": {
+      "none": 0,
+      "locked": 1,
+      "stale": 2,
+      "invalid": 3,
+      "feedback": 4,
+      "busy": 5,
+      "unauthorized": 6,
+      "sensor_fault": 7,
+      "overcurrent": 8,
+      "overtemp": 9,
+      "link_loss": 10
+    },
+    "capture_status": {
+      "queued": 0,
+      "captured": 1,
+      "uploaded": 2,
+      "failed": 3,
+      "expired": 4
+    },
+    "event_code": {
+      "door_open": 1,
+      "pir_motion": 2,
+      "intrusion_risk": 3,
+      "door_fault": 4,
+      "node_offline": 5,
+      "device_fault": 6,
+      "environment_warning": 7,
+      "alarm_ack": 8,
+      "rule_action": 9,
+      "node_online": 10
+    },
+    "capabilities": {
+      "door_dual": 1,
+      "pir": 2,
+      "camera": 4,
+      "console_ui": 8,
+      "env_sensor": 16,
+      "relay_control": 32,
+      "power_feedback": 64
+    },
+    "flags": {
+      "entrance_offline": 1,
+      "cloud_offline": 2,
+      "bridge_offline": 4,
+      "alarm_unacked": 8,
+      "sensor_fault": 16,
+      "door_fault": 32,
+      "arming": 64
+    },
+    "sensor_id": {
+      "temperature_centi_c": 1,
+      "humidity_centi_pct": 2,
+      "mq2_mv": 3,
+      "device_temp_centi_c": 4
+    },
+    "evidence_mask": {
+      "door_open": 1,
+      "pir_motion": 2,
+      "door_fault": 4,
+      "device_current": 8,
+      "device_temp": 16,
+      "mq2": 32,
+      "node_missing": 64
+    },
+    "config_key": {
+      "exit_delay_ms": 1,
+      "fusion_window_ms": 2,
+      "fan_max_ma": 3,
+      "light_max_ma": 4,
+      "device_max_centi_c": 5,
+      "fan_min_on_ma": 6,
+      "light_min_on_ma": 7,
+      "gas_delta_mv": 8,
+      "auto_fan_temp_centi_c": 9,
+      "auto_fan_enabled": 10,
+      "auto_fan_hysteresis_centi_c": 11,
+      "rule_cooldown_ms": 12,
+      "gas_rule_enabled": 13
+    }
+  }
+}
